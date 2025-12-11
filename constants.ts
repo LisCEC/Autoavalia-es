@@ -1,98 +1,135 @@
-import { Section } from './types';
+import { FormData } from './types';
 
-export const INTRO_TITLE = "Autoavaliação 2025";
-export const INTRO_SUBTITLE = "Auxiliares Administrativos - CEC - Centro de Educação e Cultura";
-export const INTRO_TEXT = `Este formulário tem como objetivo principal promover a reflexão individual sobre o seu desempenho. Através desta autoavaliação, buscamos identificar pontos fortes, reconhecer sucessos e, principalmente, mapear áreas para desenvolvimento e crescimento profissional. Responda com honestidade e riqueza de detalhes.`;
-
-export const SECTIONS: Section[] = [
-  {
-    id: 'sec_discipline',
-    number: 2,
-    type: 'COMPETENCY',
-    title: 'Disciplina e Supervisão Diária',
-    description: 'Este setor abrange tarefas como disciplinar a entrada de alunos (atrasos, uniformes, calçados), monitorar recreios e suporte nas saídas de alunos, essenciais para manter a ordem e a segurança no ambiente escolar.',
-    guidingQuestions: [
-      'Quais conquistas específicas realizei na supervisão diária (redução de atrasos, incidentes)?',
-      'Quais desafios enfrentei (resistência de alunos, fluxo) e estratégias que apliquei?',
-      'Quais aprendizados obtive sobre padrões comportamentais dos alunos?',
-      'Quais próximos passos planejo para aprimorar a eficiência (ex: checklists)?',
-      'Como avalio a eficácia das minhas ações de disciplina (tempo vs resultado)?'
-    ]
+export const INITIAL_DATA: FormData = {
+  personalInfo: {
+    name: '',
+    date: new Date().toISOString().split('T')[0],
+    studentDisorder: ''
   },
-  {
-    id: 'sec_presence',
-    number: 3,
-    type: 'COMPETENCY',
-    title: 'Gestão de Presença e Agendamentos',
-    description: 'Aqui, concentram-se tarefas como verificar presença de professores nas turmas e horários, e agendar alunos para saúde mental e coordenadores.',
-    guidingQuestions: [
-      'Qual progresso demonstrei na verificação de presenças e agendamentos?',
-      'Quais obstáculos surgiram (sistemas, conflitos) e o que aprendi sobre priorização?',
-      'Como julgo a eficiência das minhas práticas de gestão de presença e precisão dos registros?'
-    ]
-  },
-  {
-    id: 'sec_resources',
-    number: 4,
-    type: 'COMPETENCY',
-    title: 'Controle de Recursos e Estoque',
-    description: 'Envolve entrega e controle de estoque de materiais no almoxarifado, chaves das salas, empréstimos de utensílios da cantina e toalhas.',
-    guidingQuestions: [
-      'Quais conquistas destaquei no controle de estoque e entregas?',
-      'Quais desafios operacionais (perdas, demandas inesperadas) enfrentei?',
-      'Quais aprendizados emergiram sobre o uso eficiente de recursos?',
-      'De que modo avalio a eficácia das minhas ações de controle de recursos?'
-    ]
-  },
-  {
-    id: 'sec_support',
-    number: 5,
-    type: 'COMPETENCY',
-    title: 'Suporte Pedagógico e Logístico',
-    description: 'Focado em auxiliar a coordenação pedagógica, suporte na aplicação de provas, organização de salas para reuniões/eventos e distribuição de móveis.',
-    guidingQuestions: [
-      'Quais progressos realizei no suporte pedagógico e logístico?',
-      'Quais obstáculos ou limitações espaciais identifiquei?',
-      'Quais insights obtive sobre as necessidades logísticas?',
-      'Como avalio a eficiência do meu suporte logístico?'
-    ]
-  },
-  {
-    id: 'sec_care',
-    number: 6,
-    type: 'COMPETENCY',
-    title: 'Cuidados com Alunos e Relacionamento com Pais',
-    description: 'Inclui primeiros socorros aos alunos, contato com pais sobre integridade física e saúde, e entrega de cartões aos aniversariantes.',
-    guidingQuestions: [
-      'Quais conquistas pessoais destaquei nos cuidados com alunos?',
-      'Quais desafios na comunicação com pais enfrentei e estratégias de empatia apliquei?',
-      'Quais aprendizados chave emergiram sobre as necessidades emocionais/físicas?',
-      'De que forma julgo a eficácia das minhas ações de cuidado e resolução?'
-    ]
-  },
-  {
-    id: 'sec_challenges',
-    number: 7,
-    type: 'OPEN_TEXT',
-    title: 'Desafios e Conquistas',
-    description: 'Reflexão sobre os momentos marcantes do ciclo de 2025.',
-    fields: [
-      { id: 'difficulty_2025', label: 'Maior dificuldade enfrentada em 2025', placeholder: 'Descreva o maior desafio e como tentou superá-lo.' },
-      { id: 'achievement_2025', label: 'Maior conquista/momento de êxito', placeholder: 'Compartilhe um momento de grande sucesso na sua prática.' },
-      { id: 'learning_2025', label: 'Aprendizado pessoal mais significativo', placeholder: 'O que você aprendeu sobre si mesmo(a)?' },
-      { id: 'change_2026', label: 'O que precisa mudar em 2026?', placeholder: 'O que você priorizaria para melhorar em sua prática?' }
-    ]
-  },
-  {
-    id: 'sec_dev',
-    number: 8,
-    type: 'DEVELOPMENT',
-    title: 'Desenvolvimento Profissional',
-    description: 'Planejamento de capacitação e formação.',
-    fields: [
-      { id: 'training_received', label: 'Formação recebida em 2025', placeholder: 'Liste as formações e capacitações que participou.' },
-      { id: 'training_desired', label: 'Formação desejada para 2026', placeholder: 'Quais temas seriam mais relevantes para você?' },
-      { id: 'training_hours', label: 'Tempo disponível (Horas/mês)', placeholder: 'Ex: 4', inputType: 'number' }
-    ]
-  }
-];
+  sections: [
+    {
+      id: 's1',
+      title: 'Seção 1: Conhecimento e Habilidade',
+      description: 'Esta seção avalia seu repertório técnico e prático, essencial para oferecer suporte personalizado e eficaz. Reflita sobre como seu conhecimento impacta o dia a dia dos alunos.',
+      type: 'rating',
+      items: [
+        { 
+          id: '1.1', 
+          question: '1.1 Entendimento sobre as necessidades específicas dos alunos que você apoia (ex: TEA, deficiência intelectual, deficiência física, etc.).', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Descreva como você aplica esse conhecimento em situações reais, como adaptar atividades para o aluno que auxiliou.'
+        },
+        { 
+          id: '1.2', 
+          question: '1.2 Habilidades em implementar estratégias de apoio personalizadas.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Forneça um exemplo de uma estratégia que você criou ou adaptou, e o resultado observado no aluno.'
+        },
+        { 
+          id: '1.3', 
+          question: '1.3 Proficiência no uso de tecnologias assistivas e materiais pedagógicos adaptados.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Mencione uma ferramenta específica (ex: tablet com apps acessíveis) e como ela melhorou o aprendizado do aluno.'
+        },
+        { 
+          id: '1.5', 
+          question: '1.5 Conhecimento sobre planos de desenvolvimento individualizado (PDIs)', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Explique como você contribui para a elaboração ou implementação de um PDI, com um exemplo prático.'
+        },
+      ]
+    },
+    {
+      id: 's2',
+      title: 'Seção 2: Desempenho e Aplicação',
+      description: 'Foque em como você aplica seu conhecimento no cotidiano escolar, promovendo o progresso dos alunos. Celebre sucessos e identifique o que pode ser otimizado.',
+      type: 'rating',
+      items: [
+        { 
+          id: '2.1', 
+          question: '2.1 Medição do sucesso em promover a autonomia do aluno.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Descreva métricas ou observações (ex: aluno passou a realizar tarefas sozinho) que indicam avanço na autonomia.'
+        },
+        { 
+          id: '2.2', 
+          question: '2.2 Aplicação de estratégias de apoio para superar desafios específicos do aluno.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Relate uma situação recente onde uma estratégia sua resolveu um desafio, como mobilidade ou foco em aula.'
+        },
+        { 
+          id: '2.3', 
+          question: '2.3 Capacidade de gerenciar e mediar interações sociais do aluno com colegas e professores.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Forneça um exemplo de mediação que facilitou a inclusão social, e o impacto percebido.'
+        },
+        { 
+          id: '2.4', 
+          question: '2.4 Lidando com comportamentos desafiadores e estratégias utilizadas.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Descreva uma estratégia (ex: reforço positivo) aplicada em um comportamento desafiador e seu resultado.'
+        },
+        { 
+          id: '2.5', 
+          question: '2.5 Proatividade em antecipar e atender às necessidades dos alunos.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Cite uma ação proativa que você realizou e como ela beneficiou o aluno.'
+        },
+      ]
+    },
+    {
+      id: 's3',
+      title: 'Seção 3: Colaboração e Comunicação',
+      description: 'Esta área destaca sua integração com a equipe e famílias, chave para um suporte holístico.',
+      type: 'rating',
+      items: [
+        { 
+          id: '3.1', 
+          question: '3.1 Eficácia na comunicação e colaboração com a equipe pedagógica (professores, coordenadores, psicólogos, etc.).', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Descreva uma colaboração recente e como ela contribuiu para o aluno.'
+        },
+        { 
+          id: '3.2', 
+          question: '3.2 Integração e trabalho com o(s) professor(es) da turma.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Relate como é a integração do trabalho.'
+        },
+        { 
+          id: '3.3', 
+          question: '3.3 Receptividade a feedback e sugestões da equipe e dos pais.', 
+          rating: null, 
+          comment: '',
+          commentPlaceholder: 'Descreva como você incorporou um feedback recente e o impacto positivo resultante.'
+        },
+      ]
+    },
+    {
+      id: 's4',
+      title: 'Seção 4: Desenvolvimento Profissional e Auto-Reflexão',
+      description: 'Reflita sobre seu crescimento pessoal e motivações. Use essa seção para planejar seu futuro profissional.',
+      type: 'text',
+      items: [
+        { id: '4.1', question: '4.1 Principal motivação para trabalhar como auxiliar de apoio a alunos com necessidades especiais.', description: 'Compartilhe sua motivação principal e como ela influencia seu dia a dia.', answer: '' },
+        { id: '4.2', question: '4.2 Maior dificuldade enfrentada em 2025:', description: 'Descreva o maior desafio que você enfrentou e como tentou superá-lo.', answer: '' },
+        { id: '4.3', question: '4.3 Maior conquista/momento de êxito:', description: 'Compartilhe um momento de grande sucesso ou uma conquista significativa que você teve em sua prática.', answer: '' },
+        { id: '4.4', question: '4.4 Aprendizado pessoal mais significativo:', description: 'Qual foi o aprendizado mais importante que você teve sobre si mesmo(a) em 2025?', answer: '' },
+        { id: '4.5', question: '4.5 O que precisa mudar em 2026?', description: 'Com base em sua autoavaliação, o que você priorizaria para melhorar em sua prática em 2026?', answer: '' },
+        { id: '4.6', question: '4.6 Formação recebida em 2025:', description: 'Liste as formações e capacitações que você participou em 2025.', answer: '' },
+        { id: '4.7', question: '4.7 Formação desejada para 2026:', description: 'Quais temas de formação seriam mais relevantes para você em 2026?', answer: '' },
+        { id: '4.8', question: '4.8 Tempo disponível para formação (Horas/mês):', description: 'Quantas horas mensais você estaria disposto(a) a dedicar à formação continuada em 2026?', answer: '', inputType: 'number' },
+      ]
+    }
+  ]
+};
